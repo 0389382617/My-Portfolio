@@ -112,22 +112,24 @@ Vietnam is in the <strong>leading group of the region</strong>, and the key poin
 The combination of high exports and stable FDI shows that Vietnam <strong>not only attracts capital, but also absorbs and expands investment effectively</strong>.`,
                 analysisText6: `<strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-top: 1.5rem;"><i class="fas fa-thumbtack" style="margin-right: 0.8rem;"></i>Problem Statement 3: COST & HUMAN CAPITAL (Long-term Competitive Advantage)</strong>`,
                 analysisImage5: `../project image 1/Screenshot 2026-04-19 223935.png`,
-                analysisText7: `Vietnam's <strong>GDP per capita (PPP)</strong> is at approximately <strong>0.3 million</strong>, significantly lower than:<ul style="margin-bottom: 0;"><li>Singapore (<strong>~3.1 million</strong>)</li><li>Malaysia (<strong>~0.8 million</strong>)</li></ul><strong>==></strong> This provides a clear advantage in <strong>living and operating costs</strong> for investors. At the same time, this income level is still higher than less developed countries in the region, helping to ensure <strong>social stability and domestic purchasing power</strong>.`,
+                analysisText7: `Vietnam's <strong>GDP per capita (PPP)</strong> is plotted at about <strong>0.2M</strong>, well below:<ul style="margin-bottom: 0;"><li>Singapore (<strong>3.1M</strong>)</li><li>Malaysia (<strong>0.8M</strong>)</li></ul><em>Note: the values on this chart come from my Power BI measure and are not dollars per person. Read it as a ranking of countries, not as absolute income levels.</em><br><br><strong>==></strong> This provides a clear advantage in <strong>living and operating costs</strong> for investors. At the same time, this income level is still higher than less developed countries in the region, helping to ensure <strong>social stability and domestic purchasing power</strong>.`,
                 analysisImage6: `../project image 1/Screenshot 2026-04-19 224845.png`,
                 analysisText8: `The <strong>Employment to population ratio</strong> shows:<ul style="margin-bottom: 0;"><li>Cambodia: <strong>80%</strong></li><li>Vietnam: <strong>74%</strong></li><li>Thailand: <strong>71%</strong></li><li>Singapore: <strong>64%</strong></li><li>Malaysia: <strong>63%</strong></li></ul>
 <strong style="font-size: 2.0rem;">==> Insight:</strong><br>
 Vietnam possesses a <strong>young, large workforce</strong> with a <strong>high market participation rate</strong>, along with <strong>access to technology and quick learning capabilities</strong>. Compared to Singapore (high-quality workforce but very high cost) and Malaysia, Vietnam has a clear advantage in <strong>workforce scalability</strong>, making it particularly suitable for models such as:<ul style="margin-bottom: 0;"><li><strong>Technology outsourcing</strong></li><li><strong>Digital platforms</strong></li><li>Large-scale <strong>Product development</strong></li></ul>Vietnam does not compete on being "expensive and perfect," but on <strong>speed, scale, and cost-effectiveness</strong>.`,
-                conclusion: `Synthesizing data from the World Bank Group, key takeaways can be drawn:<ul style="margin-bottom: 0;"><li>Vietnam's <strong>digital foundation</strong> has reached a level of readiness to support technology FDI.</li><li><strong>Export of goods & services exceeding 100% of GDP</strong> proves the ability to translate investment into real value.</li><li><strong>Stable FDI</strong> reflects the long-term confidence of international investors.</li><li><strong>Competitive living costs and human resources</strong> create room for medium- to long-term expansion.</li></ul><strong>🎯 Final Message:</strong><br>
-Vietnam is not just an alternative destination, but is gradually establishing its role as a <strong>new technology hub in Southeast Asia</strong>, with the capacity to scale and compete on the global investment map.`
+                conclusion: `Synthesizing data from the World Bank Group, key takeaways can be drawn:<ul style="margin-bottom: 0;"><li>Vietnam's <strong>digital foundation</strong> has reached a level of readiness to support technology FDI.</li><li><strong>Export of goods & services exceeding 100% of GDP</strong> proves the ability to translate investment into real value.</li><li><strong>Stable FDI</strong> reflects the long-term confidence of international investors.</li><li><strong>Competitive living costs and human resources</strong> create room for medium- to long-term expansion.</li></ul><strong>Final message:</strong><br>
+On these indicators Vietnam looks well placed to absorb technology FDI: a solid digital base, high exports and FDI, and lower costs than its richer neighbours.<br><br>
+<strong>Limits of this benchmark:</strong>
+<ul style="margin-bottom: 0;"><li>Five countries and a handful of indicators, averaged over different periods.</li><li>The GovTech Maturity Index measures how digital a government is. It is a proxy for investor readiness, not a direct measure of it.</li><li>It shows where Vietnam stands, not what drives investors' decisions. That would need firm-level or sector data.</li></ul>`
             },
             'gasoline-prediction': {
-                glance: [["Question", "Can global oil, inflation and political stability predict Vietnam's RON 95-III price?"], ["Data", "Daily PVOil prices 2018 to 2026, global crude benchmarks, CPI and the WGI stability index."], ["Tools", "Python (Pandas, auto_arima, XGBoost), Excel (Power Query), Canva."], ["Result", "ARIMAX RMSE is about 778 VND. No seasonality, so SARIMAX added little. XGBoost lowered the error further."]],
+                glance: [["Question", "Can global oil, inflation and political stability predict Vietnam's RON 95-III price?"], ["Data", "Daily PVOil prices 2018 to 2026, global crude benchmarks, CPI and the WGI stability index."], ["Tools", "Python (Pandas, auto_arima, XGBoost), Excel (Power Query), Canva."], ["Result", "RMSE on real test data: ARIMA 798, ARIMAX 778, SARIMAX 2,778, XGBoost 154 VND. Macro variables helped only slightly; no seasonality found."]],
                 kicker: "Case study · Python",
                 cover: "../assets/image/covers/cover-fuel.jpg",
                 subtitle: "Daily RON 95-III prices from 2018 to 2026, modeled against global oil, inflation and political stability, from a baseline ARIMA to ARIMAX, SARIMAX and XGBoost.",
                 tags: ["Python", "Pandas", "ARIMAX", "XGBoost"],
                 imageCaption: "RON 95-III price: forward-filled (top) against linearly interpolated (bottom).",
-                highlights: [["778 VND", "ARIMAX RMSE, measured on real, un-interpolated test data."], ["0.82", "Correlation between the price and global oil."], ["4", "Models compared: ARIMA, ARIMAX, SARIMAX and XGBoost."], ["2018 to 2026", "Daily price history used for training and testing."]],
+                highlights: [["154 VND", "XGBoost RMSE, the lowest of four models. It uses lagged prices, so it still needs a naive baseline."], ["778 VND", "ARIMAX RMSE, only about 2.5% better than plain ARIMA (798)."], ["0.82", "Correlation between the price and global oil."], ["2018 to 2026", "Daily price history used for training and testing."]],
                 databaseSectionTitle: "Data and preparation",
                 analysisSectionTitle: "Analysis and feature choices",
                 
@@ -192,7 +194,7 @@ During the 2020-2021 period, the dataset exhibited distinct "scars"—deep price
 To accurately forecast domestic gasoline prices, the model integrates critical external variables. <strong>Global crude oil prices</strong> serve as the primary benchmark, while domestic <strong>inflation (CPI)</strong> and geopolitical <strong>stability indices (WGI_SC)</strong> are incorporated to account for macroeconomic conditions and global supply chain risks. This multi-dimensional approach significantly enhances the model's robustness and forecasting accuracy against unpredictable market fluctuations.`,
                 analysisImage5: `../project image 2/Screenshot 2026-05-12 150956.png`,
                 analysisText7: `<em><strong>Data Transformation Note:</strong> Since the macroeconomic variables (CPI, WGI_SC) were originally recorded at an annual frequency, they were normalized and distributed into a daily scale. This crucial preprocessing step ensures structural alignment with the daily PV Oil RON 95-III price data for precise time-series modeling.</em>`,
-                analysisText8: `<strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem; margin-top: 1.5rem;"><i class="fas fa-lightbulb" style="margin-right: 0.8rem;"></i>Smart Data Processing Strategy</strong><br>To enable the model to learn underlying patterns while ensuring realistic evaluation, a distinct data processing strategy was applied to the Train and Test sets. For the training set, <strong>linear interpolation</strong> was utilized. Time-series data requires continuity; interpolation allows the model to learn and estimate parameters smoothly, avoiding sudden disruptions that could skew trend recognition.<br><br>However, for the testing set, the actual observed data was strictly maintained by dropping NaN values. During forecasting, the model relies on actual exogenous variables combined with real historical values. Consequently, the evaluation error (RMSE/MSE) on the Test set reflects the true real-world forecasting capability with 100% fidelity, rather than comparing against artificially interpolated figures.
+                analysisText8: `<strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem; margin-top: 1.5rem;"><i class="fas fa-lightbulb" style="margin-right: 0.8rem;"></i>Smart Data Processing Strategy</strong><br>To enable the model to learn underlying patterns while ensuring realistic evaluation, a distinct data processing strategy was applied to the Train and Test sets. For the training set, <strong>linear interpolation</strong> was utilized. Time-series data requires continuity; interpolation allows the model to learn and estimate parameters smoothly, avoiding sudden disruptions that could skew trend recognition.<br><br>However, for the testing set, the actual observed data was strictly maintained by dropping NaN values. During forecasting, the model relies on actual exogenous variables combined with real historical values. Consequently, the evaluation error (RMSE/MSE) on the Test set is measured against real prices rather than artificially interpolated figures.<br><br><em>Two limits to keep in mind: the test forecasts use the actual observed values of oil, CPI and WGI, so this is a conditional forecast (a live forecast would need forecasts of those inputs too), and the annual CPI/WGI values were interpolated using later years' values.</em>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
     <div style="display: flex; align-items: center;">
         <img src="../project image 2/Screenshot 2026-05-12 164840.png" alt="Train set strategy" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
@@ -214,7 +216,15 @@ To accurately forecast domestic gasoline prices, the model integrates critical e
 <img src="../project image 2/Screenshot 2026-05-12 170545.png" alt="Smoothed Data Trajectory" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 0.8rem;">
 <p style="margin-top: 0; font-size: 1.4rem; color: var(--muted); font-style: italic; text-align: center;">The image demonstrates how linear interpolation results in a smoother data trajectory.</p>`,
                 modelingTitle: `Modeling: from ARIMA to SARIMAX`,
-                modelingText: `<strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem;"><i class="fas fa-layer-group" style="margin-right: 0.8rem;"></i>ARIMA</strong><br>
+                modelingText: `<p><strong>Results at a glance.</strong> RMSE on the real, un-interpolated test data (lower is better):</p>
+<table class="tbl" style="width:100%; border-collapse:collapse; margin: 1rem 0 1rem; font-size: 1.4rem;">
+<tr style="background:var(--bg-2);"><th style="text-align:left; padding:0.8rem; border:1px solid var(--line);">Model</th><th style="text-align:right; padding:0.8rem; border:1px solid var(--line);">RMSE (VND)</th><th style="text-align:left; padding:0.8rem; border:1px solid var(--line);">Reading</th></tr>
+<tr><td style="padding:0.8rem; border:1px solid var(--line);">ARIMA</td><td style="text-align:right; padding:0.8rem; border:1px solid var(--line);">798.49</td><td style="padding:0.8rem; border:1px solid var(--line);">Baseline, no external variables.</td></tr>
+<tr><td style="padding:0.8rem; border:1px solid var(--line);">ARIMAX</td><td style="text-align:right; padding:0.8rem; border:1px solid var(--line);">778.27</td><td style="padding:0.8rem; border:1px solid var(--line);">Oil, CPI and WGI improved RMSE by only about 2.5%.</td></tr>
+<tr><td style="padding:0.8rem; border:1px solid var(--line);">SARIMAX</td><td style="text-align:right; padding:0.8rem; border:1px solid var(--line);">2,778.29</td><td style="padding:0.8rem; border:1px solid var(--line);">Worse. No seasonality to capture.</td></tr>
+<tr><td style="padding:0.8rem; border:1px solid var(--line);">XGBoost</td><td style="text-align:right; padding:0.8rem; border:1px solid var(--line);"><strong>154.35</strong></td><td style="padding:0.8rem; border:1px solid var(--line);">Lowest error. Uses lagged prices, so it should be checked against a naive "yesterday's price" baseline.</td></tr>
+</table>
+<strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem;"><i class="fas fa-layer-group" style="margin-right: 0.8rem;"></i>ARIMA</strong><br>
 The modeling journey progressed through 3 distinct phases: First, the team utilized a baseline <strong>ARIMA</strong> model.<br>The p, d, q parameters were determined using <code>auto_arima</code>.<br><br>
 <img src="../project image 2/Screenshot 2026-05-12 205604.png" alt="ARIMA Results" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 1rem;">
 As illustrated in the evaluation metrics below, the MSE and RMSE remained relatively high at this stage, indicating that the baseline model's forecasting capability was still limited.<br>
@@ -232,19 +242,19 @@ Furthermore, to mitigate the risks of noise or multicollinearity among exogenous
 <img src="../project image 2/Screenshot 2026-05-12 214526.png" alt="ARIMAX Further Analysis" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 1rem;">
 <ul style="margin-top: 0.5rem; margin-bottom: 1.5rem;">
     <li><strong>Inflation_CPI itpl_ln (0.476):</strong> Shows a moderate positive correlation. This indicates that as inflation rises, gasoline prices tend to increase accordingly. This aligns with economic rationale, as inflation reflects overall economic costs, inherently affecting fuel prices.</li>
-    <li><strong>WGI_SC itpl_ln (-0.198):</strong> Demonstrates a weak negative correlation. Higher political stability correlates with less price volatility, suggesting effective government regulatory mechanisms that prevent speculative hoarding.</li>
+    <li><strong>WGI_SC itpl_ln (-0.198):</strong> Demonstrates a weak negative correlation. This is too weak, and the series too smooth (annual data spread over days), to read a cause into it.</li>
     <li><strong>GlobalOilPrice itpl_ln (0.822):</strong> Exhibits a very strong positive correlation. This is a critical finding: global oil prices have a direct and powerful impact on domestic gasoline prices. When global oil prices rise, RON 95-III prices are almost certain to follow.</li>
 </ul>
 <strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem;"><i class="fas fa-chart-area" style="margin-right: 0.8rem;"></i>SARIMAX (Seasonal ARIMAX)</strong><br>
 Although the ARIMAX results showed improvement, the team wanted to investigate whether the gasoline price time-series exhibited seasonal characteristics. Building upon the ARIMAX architecture, the final phase involved upgrading to a <strong>SARIMAX</strong> model to capture these underlying seasonal patterns. By accounting for cyclical fluctuations alongside exogenous macroeconomic shocks, the model aims to further minimize forecasting errors and enhance the robustness of the predictions.<br><br>Similar to the previous phases, the (p, d, q) parameters for this SARIMAX iteration were determined using <code>auto_arima</code>, followed by training on the interpolated dataset and evaluating against the actual test data.<br><br>
 <img src="../project image 2/Screenshot 2026-05-12 220002.png" alt="SARIMAX Results" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 1rem;">
-The final results indicate that gasoline prices do not exhibit distinct seasonal cyclicality. Consequently, the SARIMAX model did not yield significantly superior performance compared to the ARIMAX model.`,
-                improvementTitle: `What I would do next`,
+The result was clearly worse: RMSE 2,778 VND against 778 for ARIMAX. Gasoline prices show no distinct seasonal cycle, so the seasonal terms added nothing here and I kept ARIMAX as the statistical model to beat.`,
+                improvementTitle: `XGBoost and next steps`,
                 improvementText: `To further enhance the forecasting accuracy and robustness of the model, several potential improvements could be explored in future iterations:
 <ul style="margin-top: 1rem; margin-bottom: 1.5rem;">
     <li><strong>Implementing XGBoost for Non-linear Regression:</strong> Recognizing that the current ARIMAX/SARIMAX models assume linear relationships and may not fully utilize recent historical data, transitioning to an <strong>XGBoost</strong> model is highly recommended. This would reframe the time-series forecasting into a feature-based regression problem, allowing the model to capture complex, non-linear dependencies and leverage lagged historical features (lags) more effectively.</li>
 </ul>
-<p style="margin-top: 0; margin-bottom: 1rem;">As illustrated below, the MSE and RMSE metrics decreased significantly after implementing the XGBoost model.</p>
+<p style="margin-top: 0; margin-bottom: 1rem;">As illustrated below, XGBoost reached an RMSE of 154.35 VND (MSE 23,824), against 778.27 VND (MSE 605,710) for ARIMAX.</p>
 <img src="../project image 2/Screenshot 2026-05-12 220912.png" alt="XGBoost Proposal Image" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem;">
 
 <strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem;"><i class="fas fa-flag-checkered" style="margin-right: 0.8rem;"></i>Final Summary & Key Takeaways</strong><br>
@@ -254,6 +264,12 @@ In conclusion, the application of <strong>XGBoost</strong> helps to:
     <li>Account for the fact that the current value of the gasoline price series depends on <strong>past historical values</strong>.</li>
     <li>Provide the model with additional information to consider, thereby <strong>reducing forecast errors</strong>.</li>
     <li>Potentially <strong>improve accuracy</strong> compared to traditional models like ARIMA/SARIMAX; however, it still reaffirms that exogenous variables such as <strong>Inflation (CPI), Political Stability, and Global Oil Prices</strong> remain impactful factors on RON 95-III gasoline prices.</li>
+</ul>
+<strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem;"><i class="fas fa-list-check" style="margin-right: 0.8rem;"></i>Before trusting the 154 VND</strong><br>
+<ul style="margin-top: 0.5rem; margin-bottom: 0;">
+    <li>Compare against a naive baseline (tomorrow's price = today's price). Fuel prices change in steps, so a naive forecast can already be hard to beat.</li>
+    <li>Use rolling, time-ordered validation instead of one train/test split, and report MAPE next to RMSE so the error reads as a share of the price.</li>
+    <li>Replace the actual future oil, CPI and WGI values with forecasts of them, to test a real forecasting setup.</li>
 </ul>`
             },
             'gls-dashboard': {
@@ -262,7 +278,7 @@ In conclusion, the application of <strong>XGBoost</strong> helps to:
                 cover: "../assets/image/covers/cover-gls.jpg",
                 subtitle: "One dashboard replaced a weekly PowerPoint routine for the International department: weekly, monthly and year-to-date sales by branch, route, salesman and agent, refreshed from a single export.",
                 tags: ["Python", "Google Sheets API", "Google Colab", "HTML/CSS/JS"],
-                imageCaption: "Weekly report view.",
+                imageCaption: "Weekly report view. Labels in the dashboard are Vietnamese: Tuần = week, Chi nhánh = branch, KH = plan, TT = actual, DT = revenue, HQ = profit contribution, CK = same period last year.",
                 highlights: [["~1 day → ~2 h", "Time to produce the weekly report, before and after."], ["20+", "Report tables, all built from shared metric definitions."], ["~2 weeks", "From first export to delivery, 24/07 to 05/08/2026."], ["Accepted", "Reviewed and formally accepted by the department."]],
                 conclusionTitle: "Strengths and limitations",
                 
@@ -271,18 +287,18 @@ In conclusion, the application of <strong>XGBoost</strong> helps to:
                 description: `
                     <div class="executive-summary">
                         <h3 style="color: var(--accent); margin-bottom: 1.5rem; font-size: 2.2rem; font-family: var(--font-display);"><i class="fas fa-gauge-high" style="margin-right: 1rem;"></i> Executive Summary</h3>
-                        <p style="font-size: 1.6rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem;">Built and delivered a standalone reporting dashboard for the International department at <strong>Global Logistics Service Co., Ltd (GLS)</strong>, covering weekly, monthly, and Year-to-Date (YTD) sales performance across branches, trade routes, salemen, and agents. Acted as the <strong>Data Analyst</strong> on the project: cleaning, metrics, automation and the dashboard itself.</p>
+                        <p style="font-size: 1.6rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem;">Built and delivered a standalone reporting dashboard for the International department at <strong>Global Logistics Service Co., Ltd (GLS)</strong>, covering weekly, monthly, and Year-to-Date (YTD) sales performance across branches, trade routes, salespeople, and agents. Acted as the <strong>Data Analyst</strong> on the project: cleaning, metrics, automation and the dashboard itself.</p>
                         <p style="font-size: 1.6rem; line-height: 1.8; color: var(--muted); margin-bottom: 0;"><strong>Timeframe:</strong> 24/07/2026 – 05/08/2026 (~2 weeks, end-to-end) &nbsp;|&nbsp; <strong>Tools used:</strong> Google Sheets, Google Colab, Python (automation, Google API), HTML/CSS/JS (standalone dashboard)</p>
                     </div>
                 `,
                 databaseSectionTitle: 'Data collection and cleaning',
                 analysisSectionTitle: 'Dashboard architecture and build',
                 databaseText: `<strong style="font-size: 2.2rem; color: var(--accent); display: inline-block; margin-bottom: 1.5rem;"><i class="fas fa-database" style="margin-right: 0.8rem;"></i>Data Collection</strong><br>
-The International team's raw activity — shipment jobs, revenue, container/TEU volume, saleman, branch, and trade route — is exported weekly from the operating system into a shared <strong>Google Sheet</strong>. That sheet is organized into three logical extracts that the dashboard reconciles against each other:
+The International team's raw activity — shipment jobs, revenue, container/TEU volume, salesperson, branch, and trade route — is exported weekly from the operating system into a shared <strong>Google Sheet</strong>. That sheet is organized into three logical extracts that the dashboard reconciles against each other:
 <ul>
     <li><strong>Current-year transactions</strong> — every shipment job recorded so far in 2026, at the individual job level.</li>
     <li><strong>Prior-year transactions</strong> — the equivalent 2025 data, kept aligned to the same schema so every metric can show a same-period-last-year comparison.</li>
-    <li><strong>Plan / target sheet</strong> — monthly revenue targets per saleman, only populated for salemen who are currently on an active plan.</li>
+    <li><strong>Plan / target sheet</strong> — monthly revenue targets per salesperson, only populated for salespeople who are currently on an active plan.</li>
 </ul>
 Each of these is thousands of job-level rows updated on a rolling basis, and the dashboard's header always displays the row counts and last-refresh timestamp of each extract — so anyone opening the file can immediately tell how fresh the data is before trusting a number.
 <br><br>
@@ -297,7 +313,7 @@ Every table in the dashboard is built from a small set of shared definitions, ke
 <tr><td style="padding:0.8rem; border:1px solid var(--line);"><strong>%TT (target attainment)</strong></td><td style="padding:0.8rem; border:1px solid var(--line);">Actual ÷ Plan. Rendered as a progress bar: green ≥100%, orange 50–99%, red &lt;50%.</td></tr>
 <tr><td style="padding:0.8rem; border:1px solid var(--line);"><strong>chg(a, b)</strong></td><td style="padding:0.8rem; border:1px solid var(--line);">(a − b) ÷ b — the shared function behind every "vs. last period" / "vs. last year" column. Returns "—" instead of a misleading number when the comparison period has no data.</td></tr>
 <tr><td style="padding:0.8rem; border:1px solid var(--line);"><strong>Customer state</strong></td><td style="padding:0.8rem; border:1px solid var(--line);">Classified by presence across periods: <em>Brand New</em> (never seen before, in any prior week or year), <em>Gained</em> (absent last period but seen at some earlier point), <em>Remain</em> (present both this period and last), <em>Lost</em> (present last period, absent this one).</td></tr>
-<tr><td style="padding:0.8rem; border:1px solid var(--line);"><strong>Heatmap intensity</strong></td><td style="padding:0.8rem; border:1px solid var(--line);">5-level color scale based on each cell's value as a ratio of the table's maximum value, so the busiest saleman/agent combinations stand out visually without reading every number.</td></tr>
+<tr><td style="padding:0.8rem; border:1px solid var(--line);"><strong>Heatmap intensity</strong></td><td style="padding:0.8rem; border:1px solid var(--line);">5-level color scale based on each cell's value as a ratio of the table's maximum value, so the busiest salesperson/agent combinations stand out visually without reading every number.</td></tr>
 </table>
 Customer matching across all of the above relies on a name-normalization step (stripping punctuation/whitespace, uppercasing) before comparing — otherwise the same customer typed slightly differently between two weekly exports would be miscounted as "new," inflating churn/acquisition numbers.
 <br><br>
@@ -307,7 +323,7 @@ Before anything gets aggregated, the raw export goes through a Python (Pandas) c
     <li><strong>Deduplication:</strong> shipment jobs occasionally get re-exported after edits; duplicate job IDs are detected and collapsed to the latest version.</li>
     <li><strong>Standardization:</strong> branch codes, route types, and team labels are normalized (trimming whitespace, fixing inconsistent casing/abbreviations) so a "HCM " and "HCM" don't silently become two different groups when aggregated.</li>
     <li><strong>Type conversion:</strong> currency, container count, and TEU fields are coerced to numeric types, since raw exports sometimes carry them as text with thousand separators.</li>
-    <li><strong>Missing-plan handling:</strong> branches or salemen without an active target correctly show as "no plan" (rather than 0%, which would misleadingly read as "0% of target") — this matters because a branch with no plan is a very different situation from a branch failing its plan.</li>
+    <li><strong>Missing-plan handling:</strong> branches or salespeople without an active target correctly show as "no plan" (rather than 0%, which would misleadingly read as "0% of target") — this matters because a branch with no plan is a very different situation from a branch failing its plan.</li>
     <li><strong>Cross-schema reconciliation:</strong> because the current-year and prior-year sheets were built at different times, column names and branch lists don't always match 1:1 — a mapping layer aligns them before any year-over-year comparison is calculated.</li>
     <li><strong>Sanity checks:</strong> row counts and total revenue are cross-checked against the source export before and after cleaning, to catch silent data loss from a bad merge or filter.</li>
 </ul>`,
@@ -350,7 +366,7 @@ A few data-integrity issues surfaced during development that would have silently
     <li><strong>Silent number-parsing bug:</strong> the Google Sheets API returns large numbers as formatted strings (e.g. with thousand-separator commas). JavaScript's number parser only reads up to the first comma, so a value could get truncated to a fraction of itself without throwing any error. Fixed by requesting unformatted numeric values directly from the API instead of parsing display strings.</li>
     <li><strong>Container-volume double-counting:</strong> a container-size sub-column occasionally came through blank instead of zero, and an early version of the TEU formula treated blank as "add nothing extra" rather than excluding it correctly — inflating total TEU. Caught by cross-checking a recalculated total against a previously verified snapshot and tracing the gap back to that column.</li>
     <li><strong>Mismatched category label:</strong> the import/export split relied on a field expected to contain the word "Import," but the source system actually labels those rows "Inbound." The filter was silently returning zero for that entire segment until traced and corrected.</li>
-    <li><strong>Time-bounded targets:</strong> a saleman whose plan only applies for part of the year needed to automatically disappear from target-tracking tables once their plan period ends, rather than showing a stale, no-longer-relevant target indefinitely.</li>
+    <li><strong>Time-bounded targets:</strong> a salesperson whose plan only applies for part of the year needed to automatically disappear from target-tracking tables once their plan period ends, rather than showing a stale, no-longer-relevant target indefinitely.</li>
 </ul>
 <strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem; margin-top: 2rem;"><i class="fas fa-vial" style="margin-right: 0.8rem;"></i>QA & Validation Process</strong><br>
 Every data refresh follows the same checklist before being handed off:
@@ -364,7 +380,7 @@ Every data refresh follows the same checklist before being handed off:
 <strong style="font-size: 1.8rem; color: var(--text); display: inline-block; margin-top: 2rem; margin-bottom: 1rem;"><i class="fas fa-layer-group" style="margin-right: 0.8rem;"></i>Report Modules Covered</strong>
 <p style="margin-bottom: 0.8rem;">Each period view (Weekly / Monthly) is built from more than a dozen linked report tables, including:</p>
 <ul>
-    <li><strong>Freehand efficiency by saleman</strong> — jobs, margin %, and results vs. plan.</li>
+    <li><strong>Freehand efficiency by salesperson</strong> — jobs, margin %, and results vs. plan.</li>
     <li><strong>Branch performance</strong> — actual vs. plan, vs. prior period, and vs. the same period last year.</li>
     <li><strong>Trade route efficiency</strong> — job count, container volume (20'/40'), and air freight vs. plan.</li>
     <li><strong>Team & regional target tracking</strong> for Freehand and Agent groups.</li>
@@ -372,7 +388,7 @@ Every data refresh follows the same checklist before being handed off:
     <li><strong>Agent ranking</strong> by efficiency and share of total volume.</li>
     <li><strong>GFS export/import split</strong>.</li>
     <li><strong>Customer lifecycle tracking</strong> — churned, returning, brand-new, and retained customers.</li>
-    <li><strong>Weekly/monthly heatmaps</strong> by saleman and by agent.</li>
+    <li><strong>Weekly/monthly heatmaps</strong> by salesperson and by agent.</li>
     <li><strong>Cross-sell visibility</strong> — customers using both FCL and Logistics services together.</li>
     <li><strong>YTD summary</strong> — 7 additional cumulative charts spanning the full year to date.</li>
 </ul>
@@ -420,7 +436,7 @@ The Year-to-Date tab accumulates the year month by month: efficiency, revenue an
                 analysisImage3: `../project image 3/dashboard-ytd-view.png`,
                 analysisText4: `<p class="table-caption" style="margin-top: -1rem;">YTD summary tab.</p>
 <strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem; margin-top: 1.5rem;"><i class="fas fa-lightbulb" style="margin-right: 0.8rem;"></i>What the Dashboard Enables</strong><br>
-Beyond just displaying numbers, the dashboard was designed to support real decision-making for the International team — continuous performance tracking, customer trend visibility, and target tracking per saleman, detailed further below.`,
+Beyond just displaying numbers, the dashboard was designed to support real decision-making for the International team — continuous performance tracking, customer trend visibility, and target tracking per salesperson, detailed further below.`,
                 modelingTitle: `Insights and analytical approach`,
                 modelingText: `<p>The value of this project wasn't just building tables — it was structuring the data so that patterns which were invisible in a static monthly PowerPoint became visible every week. A few examples of the analytical lenses the dashboard applies (illustrative):</p>
 <ul>
@@ -444,7 +460,7 @@ Alongside the dashboard itself, I proposed a few working practices to help the b
 <strong style="font-size: 2.0rem; color: var(--accent); display: inline-block; margin-bottom: 1rem; margin-top: 2rem;"><i class="fas fa-comments" style="margin-right: 0.8rem;"></i>Communicating Results to Leadership</strong><br>
 Building the dashboard was only half the job — the other half was making sure the International team and BOD could actually act on it without needing me to translate every number:
 <ul>
-    <li><strong>Led with the headline, not the pipeline:</strong> presentations opened with the 2–3 numbers that mattered most that week (e.g. overall target attainment and the biggest branch/route swing), before drilling into supporting tables — busy stakeholders shouldn't have to dig through 14 tables to find the one that matters.</li>
+    <li><strong>Led with the headline, not the pipeline:</strong> presentations opened with the 2–3 numbers that mattered most that week (e.g. overall target attainment and the biggest branch/route swing), before drilling into supporting tables — busy stakeholders shouldn't have to dig through 20+ tables to find the one that matters.</li>
     <li><strong>Translated metrics into plain language:</strong> instead of citing "%TT" or "chg vs. CK," the narrative framed it as "this branch is ahead of plan but behind where it was this time last year" — the dashboard still shows the raw metric for anyone who wants it, but the story leads with meaning, not jargon.</li>
     <li><strong>Pre-built the drill-down path:</strong> because I anticipated the obvious next questions ("which route is dragging that branch down?", "is this a specific customer or spread out?"), the answer was always one filter click away during the meeting instead of "let me get back to you."</li>
     <li><strong>Made the ask concrete:</strong> each review closed with a specific, assignable action (e.g. reach out to the flagged "gone quiet" accounts this week) rather than leaving the data to speak for itself.</li>
